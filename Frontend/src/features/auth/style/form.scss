@@ -1,0 +1,29 @@
+@mixin flex-cloumn($gap: 0){
+    display:flex;
+    flex-direction: column;
+    gap: $gap;
+}
+
+main{
+    min-height: 100vh;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+
+    .form-container{
+        @include flex-cloumn(1rem);
+        min-width: 350px;
+
+        form{
+            @include flex-cloumn(1rem);
+
+            input{
+                padding-inline: 1rem;
+                padding-block: 0.5rem;
+                border-radius: 1rem;
+                border:none;
+                outline:none;
+            }
+        }
+    }
+}

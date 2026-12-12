@@ -1,0 +1,83 @@
+.feed-page {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: 1rem;
+
+    .feed {
+        max-width: 300px;
+        width: 100%;
+
+        .posts {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .post {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background-color: #2a2a2a;
+            padding-block: 1rem;
+            border-radius: 1rem;
+
+            .user {
+                display: flex;
+                gap: 0.5rem;
+                align-items: center;
+                padding-inline: 0.6rem;
+
+                .img-wrapper{
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    border : 2px solid rgb(255, 0, 0, 0);
+                    background: conic-gradient(from 35deg,rgb(198, 123, 2), rgb(105, 4, 105),rgb(204, 109, 1)) border-box;
+                }
+
+                img {
+                    width: 2rem;
+                    aspect-ratio: 1/1;
+                    border-radius: 50%;
+                }
+            }
+
+            .icons{
+                padding-inline: 0.5rem;
+                display: flex;
+                justify-content: space-between;
+
+                .left{
+                    display: flex;
+                    gap: 0.5rem;
+                }
+
+                svg{
+                    width: 1.5rem;
+                    aspect-ratio: 1/1;
+                    color: white;
+
+                }
+                
+                button{
+                    background-color: transparent;
+                    border: none;
+                    outline: none;
+                }
+            }
+
+            img{
+                width: 100%;
+            }
+
+            .bottom{
+                padding-inline: 0.5rem;
+            }
+
+        }
+    }
+}
