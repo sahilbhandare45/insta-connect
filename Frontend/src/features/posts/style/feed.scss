@@ -30,13 +30,13 @@
                 align-items: center;
                 padding-inline: 0.6rem;
 
-                .img-wrapper{
+                .img-wrapper {
                     border-radius: 50%;
                     display: flex;
                     justify-content: center;
                     align-items: center;
-                    border : 2px solid rgb(255, 0, 0, 0);
-                    background: conic-gradient(from 35deg,rgb(198, 123, 2), rgb(105, 4, 105),rgb(204, 109, 1)) border-box;
+                    border: 2px solid rgb(255, 0, 0, 0);
+                    background: conic-gradient(from 35deg, rgb(198, 123, 2), rgb(105, 4, 105), rgb(204, 109, 1)) border-box;
                 }
 
                 img {
@@ -46,35 +46,54 @@
                 }
             }
 
-            .icons{
+            .icons {
                 padding-inline: 0.5rem;
                 display: flex;
                 justify-content: space-between;
 
-                .left{
+                .left {
                     display: flex;
                     gap: 0.5rem;
                 }
 
-                svg{
+                .like {
+                    color: red;
+                    fill: red;
+                }
+
+                .like {
+                    fill: red;
+                    stroke: red;
+                    stroke-width: 1;
+                }
+
+                .unlike {
+                    fill: none;
+                    stroke: rgb(255, 255, 255);
+                    stroke-width: 2;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                }
+
+                svg {
                     width: 1.5rem;
                     aspect-ratio: 1/1;
                     color: white;
 
                 }
-                
-                button{
+
+                button {
                     background-color: transparent;
                     border: none;
                     outline: none;
                 }
             }
 
-            img{
+            img {
                 width: 100%;
             }
 
-            .bottom{
+            .bottom {
                 padding-inline: 0.5rem;
             }
 
