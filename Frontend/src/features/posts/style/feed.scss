@@ -1,12 +1,13 @@
 .feed-page {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding-block: 1rem;
+    flex-direction:  column;
 
     .feed {
         max-width: 300px;
         width: 100%;
+        padding-block: 1rem;
 
         .posts {
             width: 100%;

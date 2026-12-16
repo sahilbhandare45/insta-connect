@@ -3,6 +3,7 @@ const ImageKit = require("@imagekit/nodejs")
 const {toFile} = require("@imagekit/nodejs")
 const jwt = require('jsonwebtoken')
 const likeModel = require('../models/like.model')
+const { post } = require("../routes/post.routes")
 
 const imagekit = new ImageKit({
         privateKey: process.env.IMAGEKIT_PRIVATE_KEY
@@ -98,6 +99,28 @@ async function likePostController(req,res){
     })
 }
 
+async function unlikePostController(req,res){
+    const username = req.user.username
+    const postId = req.params.postId
+
+    const isLiked = await likeModel.findOne({
+        user: username,
+        post: postId
+    })
+
+    if(!isLiked){
+        return res.status(400).json({
+            message: "post didn't like",   
+        })
+    }
+
+    await likeModel.findOneAndDelete({_id: isLiked._id})
+
+    return res.status(200).json({
+        message: "post unlike successfully"
+    })
+}
+
 async function getFeedController(req,res){
 
     const user = req.user
@@ -126,5 +149,6 @@ module.exports = {
     getPostController,
     getPostDetailsController,
     likePostController,
+    unlikePostController,
     getFeedController
 }
