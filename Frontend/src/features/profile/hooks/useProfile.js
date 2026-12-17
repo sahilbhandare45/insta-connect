@@ -1,27 +1,41 @@
-import { useState, useEffect, useCallback } from 'react'
-import { getProfile } from '../services/profile.api'
+import { useContext, useEffect, useRef } from 'react'
+import { ProfileContext } from '../profile.context'
 
 export const useProfile = (username) => {
-    const [profile, setProfile] = useState(null)
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState(null)
-    
-    const handleGetProfile = useCallback(async () => {
-        try {
-            setLoading(true)
-            setError(null)
-            const data = await getProfile(username)
-            setProfile(data.profile)
-        } catch (error) {
-            setError(error)
-        } finally {
-            setLoading(false)
-        }
-    },[username])
+
+    const { profile, profileLoading, profileError, handleGetProfile, posts, postsLoading, postsError, page, setPage, totalPages,hasMore,loadingMore, handleGetProfilePosts, handleResetProfilePosts } = useContext(ProfileContext)
+
+    const previousUsernameRef = useRef(username)
 
     useEffect(() => {
-        handleGetProfile()
-    },[handleGetProfile])
+        handleGetProfile(username)
+    }, [handleGetProfile, username])
 
-    return { profile, loading, error, handleGetProfile }
+    useEffect(() => {
+        if (previousUsernameRef.current !== username) {
+            previousUsernameRef.current = username
+            handleResetProfilePosts()
+            setPage(1)
+            handleGetProfilePosts(username, 1)
+            return
+        }
+
+        handleGetProfilePosts(username, page)
+    }, [username, page, handleGetProfilePosts, handleResetProfilePosts, setPage])
+
+    useEffect(() => {
+        const scrollHandler = () => {
+            if(hasMore === true && loadingMore === false && postsLoading === false && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 200) {
+                setPage(prevPage => prevPage + 1)
+        }
+    }
+    window.addEventListener('scroll',scrollHandler)
+
+    return () => {
+        window.removeEventListener('scroll',scrollHandler)
+    }
+    },[hasMore,loadingMore,postsLoading,setPage])
+
+
+    return { profile, profileLoading, profileError, posts, postsLoading, postsError, page, setPage, totalPages, hasMore, loadingMore }
 }

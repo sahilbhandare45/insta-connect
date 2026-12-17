@@ -16,8 +16,6 @@ userRouter.post("/follow/:username",identifyUser,userController.followUserContro
  */
 userRouter.post("/unfollow/:username", identifyUser, userController.unfollowUserController)
 
-module.exports = userRouter
-
 /**
  * @route POST /api/users/accept-follow-request/username
  * @access Private
