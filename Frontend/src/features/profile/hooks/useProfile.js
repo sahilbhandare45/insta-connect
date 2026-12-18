@@ -3,7 +3,7 @@ import { ProfileContext } from '../profile.context'
 
 export const useProfile = (username) => {
 
-    const { profile, profileLoading, profileError, handleGetProfile, posts, postsLoading, postsError, page, setPage, totalPages,hasMore,loadingMore, handleGetProfilePosts, handleResetProfilePosts } = useContext(ProfileContext)
+    const { profile, profileLoading, profileError, handleGetProfile, posts, postsLoading, postsError, page, setPage, totalPages,hasMore,loadingMore, handleGetProfilePosts, handleResetProfilePosts, handleFollowUser, handleUnfollowUser, handleAcceptFollowRequest, handleRejectFollowRequest, followers, following, handleGetFollowers, handleGetFollowing } = useContext(ProfileContext)
 
     const previousUsernameRef = useRef(username)
 
@@ -35,7 +35,7 @@ export const useProfile = (username) => {
         window.removeEventListener('scroll',scrollHandler)
     }
     },[hasMore,loadingMore,postsLoading,setPage])
+    
 
-
-    return { profile, profileLoading, profileError, posts, postsLoading, postsError, page, setPage, totalPages, hasMore, loadingMore }
+    return { profile, profileLoading, profileError, posts, postsLoading, postsError, page, setPage, totalPages, hasMore, loadingMore, handleFollowUser, handleUnfollowUser, handleAcceptFollowRequest, handleRejectFollowRequest, followers, following, handleGetFollowers, handleGetFollowing }
 }

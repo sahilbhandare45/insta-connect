@@ -28,12 +28,12 @@ async function getProfileController(req,res){
     let followStatus = null;
     if(isOwnProfile){
         followStatus = "self"
+    } else if(incomingFollowRequest && incomingFollowRequest.status === "pending"){
+        followStatus = "pending_received"
     } else if(outgoingFollowRequest && outgoingFollowRequest.status === "accepted"){
         followStatus = "accepted"
     } else if(outgoingFollowRequest && outgoingFollowRequest.status === "pending"){
         followStatus = "pending_sent"
-    } else if(incomingFollowRequest && incomingFollowRequest.status === "pending"){
-        followStatus = "pending_received"
     } else {
         followStatus = "none"
     }
@@ -120,7 +120,64 @@ async function getProfilePostsController(req,res){
 }
 
 
+async function getProfileFollowersController(req, res) {
+    try {
+        const username = req.params.username
+
+        const followRecords = await followModel.find({
+            followee: username,
+            status: "accepted"
+        })
+
+        const usernames = followRecords.map(record => record.follower)
+
+        const followers = await userModel.find({
+            username: { $in: usernames }
+        }).select("_id username profileImage")
+
+        return res.status(200).json({
+            message: "Followers fetched successfully",
+            followers
+        })
+
+    } catch (error) {
+        console.error(error)
+        return res.status(500).json({ message: "Internal server error" })
+    }
+}
+
+
+async function getProfileFollowingController(req, res) {
+    try {
+        const username = req.params.username
+
+        const followRecords = await followModel.find({
+            follower: username,
+            status: "accepted"
+        })
+
+        const usernames = followRecords.map(record => record.followee)
+
+        const following = await userModel.find({
+            username: { $in: usernames }
+        }).select("_id username profileImage")
+
+        return res.status(200).json({
+            message: "Following fetched successfully",
+            following
+        })
+
+    } catch (error) {
+        console.error(error)
+        return res.status(500).json({ message: "Internal server error" })
+    }
+}
+
+
+
 module.exports = {
     getProfileController,
-    getProfilePostsController
+    getProfilePostsController,
+    getProfileFollowersController,
+    getProfileFollowingController
 }

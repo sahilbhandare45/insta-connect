@@ -14,4 +14,17 @@ profileRouter.get("/:username",identifyUser,profileController.getProfileControll
  */
 profileRouter.get("/:username/posts",identifyUser,profileController.getProfilePostsController)
 
+/**
+ * Show Followers of a user
+ * @route GET /api/profile/:username/followers
+ */
+profileRouter.get("/:username/followers",identifyUser,profileController.getProfileFollowersController)
+
+/**
+ * Show Following of a user
+ * @route GET /api/profile/:username/following
+ */
+profileRouter.get("/:username/following",identifyUser,profileController.getProfileFollowingController)
+
+
 module.exports = profileRouter

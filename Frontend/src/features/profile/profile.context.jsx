@@ -1,7 +1,9 @@
 
 import { createContext, useCallback, useState } from 'react'
 import { useRef } from 'react'
-import { getProfile, getProfilePosts } from './services/profile.api'
+import { getProfile, getProfilePosts, getProfileFollowers, getProfileFollowing } from './services/profile.api'
+import { followUser, unfollowUser, acceptFollowRequest, rejectFollowRequest } from './services/user.api'
+
 
 export const ProfileContext = createContext()
 
@@ -21,6 +23,9 @@ export const ProfileContextProvider = ({ children }) => {
 
     const [loadingMore, setLoadingMore] = useState(false)
     const [hasMore, setHasMore] = useState(true)
+
+    const [followers, setFollowers] = useState(null)
+    const [following, setFollowing] = useState(null)
 
     const handleGetProfile = useCallback(async (username) => {
         try {
@@ -87,6 +92,62 @@ export const ProfileContextProvider = ({ children }) => {
         setLoadingMore(false)
     }, [])
 
+    const handleFollowUser = useCallback(async (username) => {
+        try {
+            await followUser(username)
+            setProfile(prev => ({ ...prev, followStatus: 'pending_sent' }))
+        } catch (error) {
+            console.error('Error following user:', error)
+        }
+    }, [])
+
+    const handleUnfollowUser = useCallback(async (username) => {
+        try {
+            await unfollowUser(username)
+            setProfile(prev => ({ ...prev, followStatus: 'none' }))
+        } catch (error) {
+            console.error('Error unfollowing user:', error)
+        }
+    }, [])
+
+    const handleAcceptFollowRequest = useCallback(async (username) => {
+        try {
+            await acceptFollowRequest(username)
+            setProfile(prev => ({ ...prev, followStatus: 'accepted' }))
+        } catch (error) {
+            console.error('Error accepting follow request:', error)
+        }
+    }, [])
+
+    const handleRejectFollowRequest = useCallback(async (username) => {
+        try {
+            await rejectFollowRequest(username)
+            setProfile(prev => ({ ...prev, followStatus: 'none' }))
+        } catch (error) {
+            console.error('Error rejecting follow request:', error)
+        }
+    }, [])
+
+
+    const handleGetFollowers = useCallback(async (username) => {
+        try {
+            const data = await getProfileFollowers(username)
+            setFollowers(data.followers)
+        } catch (error) {
+            console.error('Error getting profile followers:', error)
+        }
+    }, [])
+
+    const handleGetFollowing = useCallback(async (username) => {
+        try {
+            const data = await getProfileFollowing(username)
+            setFollowing(data.following)
+        } catch (error) {
+            console.error('Error getting profile following:', error)
+        }
+    }, [])
+
+
     return (
         <ProfileContext.Provider
             value={{
@@ -112,7 +173,15 @@ export const ProfileContextProvider = ({ children }) => {
                 setHasMore,
                 handleGetProfile,
                 handleGetProfilePosts,
-                handleResetProfilePosts
+                handleResetProfilePosts,
+                handleFollowUser,
+                handleUnfollowUser,
+                handleAcceptFollowRequest,
+                handleRejectFollowRequest,
+                followers,
+                following,
+                handleGetFollowers,
+                handleGetFollowing
             }}
         >
             {children}

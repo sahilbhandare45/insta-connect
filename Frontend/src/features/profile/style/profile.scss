@@ -1,15 +1,20 @@
 
 .profile-page {
   min-height: 100vh;
-  width: 100%;
+  width: calc(100% - 220px);
+  margin-left: 220px;
   background: #0b0f12;
   color: #f5f5f5;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  padding-bottom: 40px;
+  padding: 20px 0 40px;
 
   .profile-content {
-    width: min(990px, calc(100% - 100px));
-    margin: 45px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(990px, calc(100% - 60px));
+    margin: 0 auto;
+    padding-top: 0;
   }
 
   .user-profile {
@@ -28,14 +33,7 @@
       flex-shrink: 0;
       padding: 4px;
       border-radius: 50%;
-      background: linear-gradient(
-        45deg,
-        #ffd600,
-        #ff7a00,
-        #ff0069,
-        #d300c5,
-        #7638fa
-      );
+      background: linear-gradient(45deg, #ffd600, #ff7a00, #ff0069, #d300c5, #7638fa);
 
       img {
         width: 100%;
@@ -49,17 +47,20 @@
 
     .profile-info {
       flex: 1;
+      min-width: 0;
       padding-top: 3px;
 
       h1 {
         font-size: 26px;
         font-weight: 600;
         margin: 0 0 8px;
+        overflow-wrap: anywhere;
       }
 
       .profile-bio {
         font-size: 15px;
         margin: 0 0 15px;
+        overflow-wrap: anywhere;
       }
     }
 
@@ -68,12 +69,22 @@
       align-items: center;
       gap: 25px;
       margin-top: 12px;
+      flex-wrap: wrap;
 
       div {
         display: flex;
         align-items: center;
         gap: 5px;
         font-size: 15px;
+      }
+
+      div:nth-child(2),
+      div:nth-child(3) {
+        cursor: pointer;
+
+        &:hover {
+          opacity: 0.7;
+        }
       }
 
       strong {
@@ -86,23 +97,99 @@
       max-width: 750px;
       margin-top: 40px;
 
-      .follow-button {
-        width: 100%;
-        padding: 14px;
-        border-radius: 11px;
-        text-align: center;
+      button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
         background: #4b5df5;
         color: #fff;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 600;
         cursor: pointer;
+        margin: 0 10px 10px 0;
+      }
+    }
+  }
+
+  /* Followers / Following popup */
+
+  .list-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 15px;
+  }
+
+  .list-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 500px;
+    overflow-y: auto;
+    background: #1c1c1c;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 22px;
+
+    h2 {
+      text-align: center;
+      font-size: 19px;
+      margin: 0 0 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #333;
+    }
+
+    > p {
+      text-align: center;
+      color: #aaa;
+      padding: 20px 0;
+    }
+
+    .list-close {
+      position: absolute;
+      top: 17px;
+      right: 18px;
+      background: transparent;
+      color: #fff;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .list-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #303030;
+      min-width: 0;
+
+      img {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      span {
+        font-size: 14px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
       }
     }
   }
 
   .user-posts {
     width: 100%;
-    margin-top: 35px;
+    margin-top: 45px;
+    border-top: 1px solid #262626;
+    padding-top: 20px;
 
     .posts-grid {
       display: grid;
@@ -110,7 +197,6 @@
       gap: 3px;
 
       .posts-cards {
-        position: relative;
         aspect-ratio: 1 / 1;
         overflow: hidden;
         background: #121212;
@@ -119,8 +205,8 @@
         img {
           width: 100%;
           height: 100%;
-          display: block;
           object-fit: cover;
+          display: block;
           transition: transform 0.25s ease;
         }
 
@@ -139,11 +225,19 @@
   }
 }
 
+
+/* Tablet and mobile */
 /* Tablet */
 @media (max-width: 900px) {
   .profile-page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+
     .profile-content {
       width: calc(100% - 40px);
+      margin: 0 auto !important;
+      padding: 0 !important;
     }
 
     .user-profile {
@@ -158,36 +252,41 @@
 /* Mobile */
 @media (max-width: 600px) {
   .profile-page {
+    width: 100%;
+    margin: 0;
+
     .profile-content {
       width: 100%;
-      margin-top: 25px;
+      margin: 0 !important;
+      padding: 60px 6px 6px !important;
     }
 
     .user-profile {
       padding: 0 15px;
 
       .profile-main {
-        gap: 18px;
+        gap: 15px;
+        align-items: center;
       }
 
       .profile-image-wrapper {
-        width: 95px;
-        height: 95px;
+        width: 90px;
+        height: 90px;
       }
 
       .profile-info {
         h1 {
-          font-size: 19px;
+          font-size: 18px;
         }
 
         .profile-bio {
           font-size: 13px;
+          margin-bottom: 10px;
         }
       }
 
       .profile-stats {
-        gap: 12px;
-        flex-wrap: wrap;
+        gap: 10px 15px;
 
         div {
           font-size: 12px;
@@ -195,57 +294,72 @@
       }
 
       .profile-actions {
-        margin-top: 25px;
+        margin-top: 22px;
+
+        button {
+          padding: 10px 14px;
+          font-size: 12px;
+        }
       }
     }
 
     .user-posts {
-      margin-top: 20px;
+      margin-top: 25px;
 
       .posts-grid {
         gap: 2px;
       }
     }
+
+    .list-overlay {
+      padding: 12px;
+    }
+
+    .list-modal {
+      max-width: 100%;
+      max-height: 75vh;
+      padding: 18px;
+    }
   }
 }
 
-.profile-page {
+/* Small mobile */
+@media (max-width: 380px) {
+  .profile-page {
+    .user-profile {
+      .profile-main {
+        gap: 10px;
+      }
+
+      .profile-image-wrapper {
+        width: 75px;
+        height: 75px;
+      }
+
+      .profile-info h1 {
+        font-size: 16px;
+      }
+
+      .profile-stats {
+        gap: 8px;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
   .profile-content {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: min(990px, calc(100% - 100px));
-    margin: 45px auto 0;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    gap: 0 !important;
   }
 
   .user-profile {
-    display: block;
-    width: 100%;
-  }
-
-  .user-posts {
-    display: block;
-    width: 100%;
-    margin-top: 45px;
-    border-top: 1px solid #262626;
-    padding-top: 20px;
-
-    .posts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3px;
-
-      .posts-cards {
-        aspect-ratio: 1 / 1;
-        overflow: hidden;
-
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-        }
-      }
-    }
+    margin-top: 0 !important;
+    transform: none !important;
   }
 }
